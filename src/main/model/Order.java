@@ -1,8 +1,11 @@
 package model;
-import java.time.*;
-import exception.InvalidInputException;
 
-public class Order{
+import exception.InvalidInputException;
+import java.time.LocalDate;
+
+// Represents one laundry order.
+// Status workflow: Received -> Washing -> Ready for Pickup -> Released
+public class Order {
     private String orderId;
     private Customer customer;
     private Service service;
@@ -11,39 +14,37 @@ public class Order{
     private String status;
     private boolean paid;
 
-    public Order (String orderId, Customer customer, Service service,
-    double weight, boolean paid){
+    public Order(String orderId, Customer customer, Service service, double weight, boolean paid) {
+        this.orderId = orderId;
+        this.customer = customer;
+        this.service = service;
+        this.weight = weight;
+        this.paid = paid;
+        this.date = LocalDate.now().toString();
+        this.status = "Received";
+    }
+
+    // Used when an order is loaded back from the database (date and status are already saved)
+    public Order(String orderId, Customer customer, Service service, double weight, boolean paid,
+                 String date, String status) {
         this.orderId = orderId;
         this.customer = customer;
         this.service = service;
         this.weight = weight;
         this.paid = paid;
         this.date = date;
-        this.status = "Recieved";
+        this.status = status;
     }
 
-    public String getOrderId(){ 
-        return orderId; 
-    }
-    public Customer getCustomer(){ 
-        return customer; 
-    }
-    public Service getService(){ 
-        return service; 
-    }
-    public double getWeight(){ 
-        return weight; 
-    }
-    public String getDate(){ 
-        return date; 
-    }
-    public String getStatus(){ 
-        return status;
-    }
-    public boolean isPaid(){ 
-        return paid; 
-    }
+    public String getOrderId() { return orderId; }
+    public Customer getCustomer() { return customer; }
+    public Service getService() { return service; }
+    public double getWeight() { return weight; }
+    public String getDate() { return date; }
+    public String getStatus() { return status; }
+    public boolean isPaid() { return paid; }
 
+    // Total charge = weight x rate per kilo
     public double getTotal() {
         return weight * service.getRatePerKg();
     }
@@ -55,6 +56,7 @@ public class Order{
         paid = true;
     }
 
+    // Moves the order to the next status
     public void moveToNextStatus() throws InvalidInputException {
         if (status.equals("Received")) {
             status = "Washing";
@@ -84,5 +86,4 @@ public class Order{
              + "Status: " + status + "\n"
              + "===========================";
     }
-
 }
