@@ -1,3 +1,5 @@
+package model;
+
 // Represents one laundry customer.
 public class Customer {
     private String id;
