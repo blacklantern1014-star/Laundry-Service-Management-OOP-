@@ -1,3 +1,4 @@
+package model;
 public class Service{
     private String name;
     private double ratePerKg;

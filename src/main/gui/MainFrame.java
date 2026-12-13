@@ -1,3 +1,11 @@
+package gui;
+
+import exception.InvalidInputException;
+import logic.LaundryManager;
+import model.Customer;
+import model.Order;
+import model.Service;
+
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
@@ -328,7 +336,7 @@ public class MainFrame extends JFrame {
             return;
         }
         try {
-            order.moveToNextStatus();
+            manager.advanceOrderStatus(order);
             showInfo(order.getOrderId() + " is now: " + order.getStatus());
             refreshOrderTable();
         } catch (InvalidInputException ex) {
@@ -342,7 +350,7 @@ public class MainFrame extends JFrame {
             return;
         }
         try {
-            order.markAsPaid();
+            manager.recordPayment(order);
             showInfo("Payment recorded for " + order.getOrderId() + ".");
             refreshOrderTable();
         } catch (InvalidInputException ex) {
