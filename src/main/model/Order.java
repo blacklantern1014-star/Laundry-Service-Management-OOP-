@@ -1,5 +1,5 @@
-import java.time.*;
 package model;
+import java.time.*;
 import exception.InvalidInputException;
 
 public class Order{
