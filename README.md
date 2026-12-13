@@ -19,8 +19,3 @@ The Laundry Service Management System is a desktop application built with Java a
 - Daily service summary report
 - SQLite database storage with data persistence
 - Input validation with clear success and error messages
-
-## Requirements
-- JDK 11 or newer
-- SQLite JDBC driver, placed in the `lib` folder:
-  https://repo1.maven.org/maven2/org/xerial/sqlite-jdbc/3.36.0.3/sqlite-jdbc-3.36.0.3.jar
