@@ -243,8 +243,8 @@ public class LaundryManager {
     // Sample data for demonstration (not real customers)
     public void loadSampleData() {
         try {
-            addCustomer("Maria Santos", "09171234567");
-            addCustomer("Juan Dela Cruz", "09281112222");
+            addCustomer("Ibarra", "09674220342");
+            addCustomer("Elias", "09934889121");
             addService("Wash and Fold", "45");
             addService("Wash, Dry and Press", "70");
             createOrder(customers.get(0), services.get(0), "4.5", false);
